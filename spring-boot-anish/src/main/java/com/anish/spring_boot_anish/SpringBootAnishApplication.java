@@ -8,9 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class SpringBootAnishApplication implements CommandLineRunner {
 	@Autowired
-	NotificationService notificationService1;
-	@Autowired
-	NotificationService notificationService2;
+	NotificationServiceInterface notificationServiceInterface;
 
 	public static void main(String[] args) {
 		SpringApplication.run(SpringBootAnishApplication.class, args);
@@ -19,8 +17,7 @@ public class SpringBootAnishApplication implements CommandLineRunner {
 	}
 	@Override
 	public void run(String... args) throws Exception{
-		System.out.println(notificationService1.hashCode());
-		System.out.println(notificationService2.hashCode());
+		notificationServiceInterface.sends("hai");
 	}
 
 }
