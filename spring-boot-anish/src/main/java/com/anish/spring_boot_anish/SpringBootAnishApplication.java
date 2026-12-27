@@ -10,7 +10,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class SpringBootAnishApplication implements CommandLineRunner {
 
 	NotificationServiceInterface notificationServiceInterface;
-	public SpringBootAnishApplication(@Qualifier("telegram") NotificationServiceInterface notificationService){
+	public SpringBootAnishApplication( NotificationServiceInterface notificationService){
 		this.notificationServiceInterface = notificationService;
 	}
 
