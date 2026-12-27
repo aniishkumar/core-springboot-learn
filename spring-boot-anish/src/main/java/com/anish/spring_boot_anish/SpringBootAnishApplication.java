@@ -1,14 +1,18 @@
 package com.anish.spring_boot_anish;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class SpringBootAnishApplication implements CommandLineRunner {
-	@Autowired
+
 	NotificationServiceInterface notificationServiceInterface;
+	public SpringBootAnishApplication(@Qualifier("telegram") NotificationServiceInterface notificationService){
+		this.notificationServiceInterface = notificationService;
+	}
 
 	public static void main(String[] args) {
 		SpringApplication.run(SpringBootAnishApplication.class, args);

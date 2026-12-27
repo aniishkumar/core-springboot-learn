@@ -1,10 +1,12 @@
 package com.anish.spring_boot_anish;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 @Component
-@Primary
+@Qualifier("whatsapp")
+
 public class WhatsAppService implements NotificationServiceInterface {
     @Override
     public void sends(String title) {
