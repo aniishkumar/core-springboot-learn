@@ -6,10 +6,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Qualifier("telegram")
-@ConditionalOnProperty(
-        name = "notification.type",
-        havingValue = "telegram"
-)
+
 public class TelegramService implements NotificationServiceInterface{
 
     @Override

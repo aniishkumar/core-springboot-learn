@@ -6,12 +6,14 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.Map;
+
 @SpringBootApplication
 public class SpringBootAnishApplication implements CommandLineRunner {
 
-	NotificationServiceInterface notificationServiceInterface;
-	public SpringBootAnishApplication( NotificationServiceInterface notificationService){
-		this.notificationServiceInterface = notificationService;
+	Map<String,NotificationServiceInterface> notificationServiceInterfaceMap;
+	public SpringBootAnishApplication( Map<String,NotificationServiceInterface> notificationServiceInterfaceMap ){
+		this.notificationServiceInterfaceMap = notificationServiceInterfaceMap;
 	}
 
 	public static void main(String[] args) {
@@ -21,7 +23,9 @@ public class SpringBootAnishApplication implements CommandLineRunner {
 	}
 	@Override
 	public void run(String... args) throws Exception{
-		notificationServiceInterface.sends("hai");
+		for(Map.Entry<String,NotificationServiceInterface> notificationService : notificationServiceInterfaceMap.entrySet()){
+			notificationService.getValue().sends("hello everyone");
+		}
 	}
 
 }

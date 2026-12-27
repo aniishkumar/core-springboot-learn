@@ -7,10 +7,6 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Qualifier("whatsapp")
-@ConditionalOnProperty(
-        name = "notification.type",
-        havingValue = "wp"
-)
 
 public class WhatsAppService implements NotificationServiceInterface {
     @Override
