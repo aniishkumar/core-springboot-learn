@@ -1,27 +1,31 @@
 package com.anish.spring_boot_anish.controlers;
 
 import com.anish.spring_boot_anish.dtos.StudentDTO;
+import com.anish.spring_boot_anish.entities.StudentEntity;
+import com.anish.spring_boot_anish.repository.StudentRepository;
 import org.springframework.web.bind.annotation.*;
 
 
 @RestController
 public class StudentController {
+    private StudentRepository studentRepository;
+
+    StudentController(StudentRepository studentRepository){
+        this.studentRepository=studentRepository;
+    }
+
+
+
     @GetMapping("/rollnumber")
     public String getRolNumber(){
         return "CSE20261234";
     }
 
     @GetMapping("/students/{studentId}")
-    public StudentDTO getStudentByID(
+    public StudentEntity getStudentByID(
             @PathVariable Long studentId
     ){
-         return new StudentDTO(
-                 studentId,
-                 "anish",
-                 "anish@gmail.com",
-                 25,
-                 true
-         );
+         return studentRepository.findById(studentId).orElse(null);
     }
     @GetMapping("/students")
     public String getStudent(
@@ -31,9 +35,17 @@ public class StudentController {
         return "Student details, age :" + age + " sort by :"+ sortBy;
     }
     @PostMapping("/students")
-    public StudentDTO createStudent(
-            @RequestBody StudentDTO student
+    public StudentEntity createStudent(
+            @RequestBody StudentEntity student
     ){
-        return student;
+        StudentEntity entity = new StudentEntity(
+                student.getId(),
+                student.getName(),
+                student.getEmail(),
+                student.getAge(),
+                student.getActive()
+        );
+        return studentRepository.save(student);
+
     }
 }
