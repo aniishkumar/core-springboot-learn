@@ -11,10 +11,6 @@ import java.util.Map;
 @SpringBootApplication
 public class SpringBootAnishApplication implements CommandLineRunner {
 
-	Map<String,NotificationServiceInterface> notificationServiceInterfaceMap;
-	public SpringBootAnishApplication( Map<String,NotificationServiceInterface> notificationServiceInterfaceMap ){
-		this.notificationServiceInterfaceMap = notificationServiceInterfaceMap;
-	}
 
 	public static void main(String[] args) {
 		SpringApplication.run(SpringBootAnishApplication.class, args);
@@ -23,9 +19,7 @@ public class SpringBootAnishApplication implements CommandLineRunner {
 	}
 	@Override
 	public void run(String... args) throws Exception{
-		for(Map.Entry<String,NotificationServiceInterface> notificationService : notificationServiceInterfaceMap.entrySet()){
-			notificationService.getValue().sends("hello everyone");
-		}
+
 	}
 
 }
